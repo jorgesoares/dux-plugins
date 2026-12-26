@@ -214,12 +214,12 @@ PluginComponent {
                     }
                     return '<pre style="white-space:pre-wrap;word-break:break-word;"' + (attrs || "") + '>'
                 })
-                // Only mark the content as rendered on a successful run, so
-                // failed renders are retried when the content or settings change.
+                // Record the attempt even when it failed: clearing highlightedHtml
+                // re-enters refreshSettings(), which would otherwise retry forever.
+                root.lastRenderedContent = chromaProcess.renderContent
+                root.lastRenderedStyle = chromaProcess.styleName
+                root.lastRenderedLineNumbers = chromaProcess.showLineNumbers
                 if (html.trim().length > 0) {
-                    root.lastRenderedContent = chromaProcess.renderContent
-                    root.lastRenderedStyle = chromaProcess.styleName
-                    root.lastRenderedLineNumbers = chromaProcess.showLineNumbers
                     SettingsData.setBuiltInPluginSetting("dankNotepadModule", "highlightedHtml", html)
                 }
             }

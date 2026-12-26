@@ -90,7 +90,7 @@ PluginSettings {
             settingKey: "showLineNumbers"
             label: I18n.trFor("dankNotepadModule", "Show Line Numbers")
             description: I18n.trFor("dankNotepadModule", "Add line numbers to highlighted code in the Notepad preview.")
-            defaultValue: false
+            defaultValue: SettingsData.notepadShowLineNumbers
         }
 
         Rectangle {
